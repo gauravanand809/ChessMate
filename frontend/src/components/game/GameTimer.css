@@ -1,0 +1,199 @@
+.game-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+  margin: 10px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  min-width: 120px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.game-timer.active {
+  border-color: #4CAF50;
+  background-color: #e8f5e8;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+.game-timer.white {
+  background-color: #ffffff;
+  border-color: #333;
+}
+
+.game-timer.black {
+  background-color: #333;
+  color: white;
+  border-color: #fff;
+}
+
+.game-timer.black.active {
+  background-color: #2c2c2c;
+  border-color: #4CAF50;
+}
+
+.timer-label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.timer-display {
+  font-size: 24px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 5px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.timer-indicator {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #4CAF50;
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.game-timer.low-time {
+  border-color: #ff9800;
+  background-color: #fff3e0;
+  animation: lowTimeWarning 1s infinite;
+}
+
+.game-timer.low-time.black {
+  background-color: #4a3728;
+}
+
+@keyframes lowTimeWarning {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 152, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(255, 152, 0, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255, 152, 0, 0.5);
+  }
+}
+
+.game-timer.expired {
+  border-color: #f44336;
+  background-color: #ffebee;
+  animation: expiredFlash 0.5s infinite;
+}
+
+.game-timer.expired.black {
+  background-color: #4a2c2a;
+}
+
+@keyframes expiredFlash {
+  0% {
+    background-color: #ffebee;
+  }
+  50% {
+    background-color: #ffcdd2;
+  }
+  100% {
+    background-color: #ffebee;
+  }
+}
+
+.game-timer.expired.black {
+  animation: expiredFlashDark 0.5s infinite;
+}
+
+@keyframes expiredFlashDark {
+  0% {
+    background-color: #4a2c2a;
+  }
+  50% {
+    background-color: #6d4c4a;
+  }
+  100% {
+    background-color: #4a2c2a;
+  }
+}
+
+.timer-expired {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #f44336;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+  animation: bounce 0.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-3px);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .game-timer {
+    padding: 10px;
+    margin: 5px;
+    min-width: 100px;
+  }
+  
+  .timer-display {
+    font-size: 20px;
+  }
+  
+  .timer-label {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-timer {
+    padding: 8px;
+    margin: 3px;
+    min-width: 80px;
+  }
+  
+  .timer-display {
+    font-size: 18px;
+  }
+  
+  .timer-label {
+    font-size: 11px;
+  }
+}

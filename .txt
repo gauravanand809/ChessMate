@@ -1,0 +1,5 @@
+i already have a chess game and i want you to make changes in that to have these functionlities to it :JWT-based login system,Player profiles with stats (wins/losses/draws),Rating system,Timer System: one of 5 minutes other of 10 minutes game and player loses when time goes out , offer resignation,draw button to stop game
+
+Edit
+
+

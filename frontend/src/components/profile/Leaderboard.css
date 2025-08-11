@@ -1,0 +1,403 @@
+.leaderboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.leaderboard.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+}
+
+.leaderboard.error {
+  text-align: center;
+  padding: 40px;
+}
+
+.leaderboard.error h2 {
+  color: #dc3545;
+  margin-bottom: 10px;
+}
+
+.leaderboard.error p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.retry-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.retry-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Header */
+.leaderboard-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.leaderboard-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 2.5em;
+  color: #333;
+  font-weight: 600;
+}
+
+.leaderboard-subtitle {
+  color: #666;
+  font-size: 1.1em;
+  margin: 0;
+}
+
+/* No Players */
+.no-players {
+  text-align: center;
+  padding: 40px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.no-players p {
+  color: #666;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Table */
+.leaderboard-table {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px 120px 100px 120px;
+  gap: 15px;
+  padding: 15px 20px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.player-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px 120px 100px 120px;
+  gap: 15px;
+  padding: 15px 20px;
+  border-bottom: 1px solid #f1f3f4;
+  transition: background-color 0.2s;
+  align-items: center;
+}
+
+.player-row:hover {
+  background-color: #f8f9fa;
+}
+
+.player-row:last-child {
+  border-bottom: none;
+}
+
+/* Rank Styling */
+.player-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rank-icon {
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.rank-gold {
+  background: linear-gradient(135deg, #fff9c4, #fef3c7);
+}
+
+.rank-silver {
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+}
+
+.rank-bronze {
+  background: linear-gradient(135deg, #fed7aa, #fdba74);
+}
+
+/* Player Info */
+.player-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.player-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 1.1em;
+  margin-bottom: 2px;
+}
+
+.player-stats-mobile {
+  display: none;
+  font-size: 0.85em;
+  color: #666;
+}
+
+/* Rating */
+.player-rating {
+  text-align: center;
+}
+
+.rating-value {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #007bff;
+}
+
+/* Games */
+.player-games {
+  text-align: center;
+}
+
+.games-total {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 2px;
+}
+
+.games-breakdown {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.8em;
+}
+
+.wins {
+  color: #28a745;
+  font-weight: 500;
+}
+
+.losses {
+  color: #dc3545;
+  font-weight: 500;
+}
+
+.draws {
+  color: #ffc107;
+  font-weight: 500;
+}
+
+/* Win Rate */
+.player-winrate {
+  text-align: center;
+}
+
+.winrate-value {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Last Active */
+.player-lastactive {
+  text-align: center;
+  font-size: 0.9em;
+  color: #666;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0;
+  padding: 20px;
+}
+
+.pagination-btn {
+  padding: 8px 16px;
+  border: 1px solid #dee2e6;
+  background: white;
+  color: #007bff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: #007bff;
+  color: white;
+}
+
+.pagination-btn:disabled {
+  color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pagination-pages {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.pagination-page {
+  padding: 8px 12px;
+  border: 1px solid #dee2e6;
+  background: white;
+  color: #007bff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  min-width: 40px;
+  text-align: center;
+}
+
+.pagination-page:hover {
+  background-color: #e9ecef;
+}
+
+.pagination-page.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.pagination-ellipsis {
+  padding: 8px 4px;
+  color: #6c757d;
+}
+
+/* Leaderboard Info */
+.leaderboard-info {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.leaderboard-info p {
+  color: #666;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .table-header,
+  .player-row {
+    grid-template-columns: 60px 1fr 80px 100px 80px 100px;
+    gap: 10px;
+    padding: 12px 15px;
+  }
+
+  .player-name {
+    font-size: 1em;
+  }
+
+  .rating-value {
+    font-size: 1.1em;
+  }
+}
+
+@media (max-width: 768px) {
+  .leaderboard {
+    padding: 15px;
+  }
+
+  .leaderboard-header h1 {
+    font-size: 2em;
+  }
+
+  /* Hide desktop table headers */
+  .table-header {
+    display: none;
+  }
+
+  /* Mobile card layout */
+  .player-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: white;
+    border: 1px solid #dee2e6;
+  }
+
+  .player-row:hover {
+    background-color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .player-rank {
+    align-self: flex-start;
+  }
+
+  .player-info {
+    flex: 1;
+  }
+
+  .player-stats-mobile {
+    display: block;
+  }
+
+  /* Hide desktop stats in mobile */
+  .player-rating,
+  .player-games,
+  .player-winrate,
+  .player-lastactive {
+    display: none;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .pagination-pages {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .leaderboard {
+    padding: 10px;
+  }
+
+  .player-row {
+    padding: 15px;
+  }
+
+  .pagination-btn,
+  .pagination-page {
+    padding: 6px 10px;
+    font-size: 0.9em;
+  }
+}
